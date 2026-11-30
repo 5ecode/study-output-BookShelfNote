@@ -150,7 +150,7 @@ const {
   </div>
 </div>
 
-<div v-if="uiStore.listMode === 'delete' && displayBooks.length > 0" class="reset u-txtC">
+<div v-if="filterStore.filterMode === 'all' && uiStore.listMode === 'delete' && displayBooks.length > 0" class="reset u-txtC">
   <button class="c-btn c-btn--secondary" v-on:click="reset">リストを削除</button>
 </div>
 

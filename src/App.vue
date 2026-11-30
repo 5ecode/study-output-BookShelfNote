@@ -40,6 +40,7 @@ function goAdd() {
 
 // 書籍リストページへ
 function goList() {
+  uiStore.listMode = 'view';
   router.push({ name: 'BookList' });
 }
 </script>

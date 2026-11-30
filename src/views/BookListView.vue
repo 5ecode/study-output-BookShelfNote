@@ -28,7 +28,7 @@ const searchQuery = ref('');
 // 表示フィルター
 const displayBooks = computed(() => {
   const sortedBooks = sortByReleaseDate(bookStore.books);
-  console.log(1);
+
   switch (filterStore.filterMode) {
     case 'lent':
       return sortedBooks.filter((book) => book.lentStatus === 'lent');

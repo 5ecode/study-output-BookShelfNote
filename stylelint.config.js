@@ -1,7 +1,7 @@
 /** @type {import('stylelint').Config} */
 export default {
   plugins: ['@stylistic/stylelint-plugin'],
-  // 1. 通常の CSS ファイル用の設定
+  // CSS・SCSS の両方に自動適用されます
   rules: {
     '@stylistic/string-quotes': 'double',
     '@stylistic/declaration-block-trailing-semicolon': 'always',
@@ -9,18 +9,11 @@ export default {
     '@stylistic/no-missing-end-of-source-newline': true,
     '@stylistic/no-eol-whitespace': true,
   },
-  // 2. SCSS ファイル用の設定（すべて @stylistic/scss/ を付ける）
+  // SCSS ファイル用に構文パーサー（postcss-scss）だけ指定する
   overrides: [
     {
       files: ['**/*.scss'],
       customSyntax: 'postcss-scss',
-      rules: {
-        '@stylistic/scss/string-quotes': 'double',
-        '@stylistic/scss/declaration-block-trailing-semicolon': 'always',
-        '@stylistic/scss/declaration-block-semicolon-newline-after': 'always',
-        '@stylistic/scss/no-missing-end-of-source-newline': true,
-        '@stylistic/scss/no-eol-whitespace': true,
-      },
     },
   ],
 };

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { storeToRefs } from 'pinia';
 import { BookPlus, Library, LibraryBig, SquarePen, Trash2 } from 'lucide-vue-next';
+import { useFilterStore } from './stores/FilterStore';
 import { useUiStore } from './stores/uiStore';
 
 /* constant
@@ -9,6 +11,8 @@ import { useUiStore } from './stores/uiStore';
 const route = useRoute();
 const router = useRouter();
 const uiStore = useUiStore();
+const filterStore = useFilterStore();
+const { filterMode } = storeToRefs(filterStore);
 
 /* computed
 ---------------------------------- */
@@ -17,6 +21,15 @@ const isAddPage = computed(() => route.name === 'BookAdd');
 
 // リストページかどうか
 const isListPage = computed(() => route.name === 'BookList');
+
+// メニューの表示切替
+const showMenuArea = computed(() => {
+  if (isListPage.value) {
+    return (filterMode.value !== 'author' && filterMode.value !== 'series');
+  } else {
+    return true;
+  }
+});
 
 /* function
 ---------------------------------- */
@@ -27,6 +40,7 @@ function goAdd() {
 
 // 書籍リストページへ
 function goList() {
+  uiStore.listMode = 'view';
   router.push({ name: 'BookList' });
 }
 </script>
@@ -36,7 +50,7 @@ function goList() {
   <div class="header_inner">
     <h1 class="title">BookShelfNote</h1>
 
-    <div v-bind:class="[isAddPage ? 'is-hidden' : '']" class="navi">
+    <div v-if="showMenuArea" v-bind:class="[isAddPage ? 'is-hidden' : '']" class="navi">
       <button v-bind:class="{ 'is-active': uiStore.listMode === 'view' }" v-bind:aria-pressed="uiStore.listMode === 'view'" v-on:click="uiStore.setListMode('view')" class="navi_btn">
         <Library :size="28" />通常表示
       </button>
@@ -76,11 +90,6 @@ function goList() {
     max-width: 1100px;
     margin: auto;
     color: #fff;
-
-    @include mq(lg) {
-      display: grid;
-      grid-template-columns: 1fr 340px 1fr;
-    }
   }
 }
 
@@ -105,10 +114,8 @@ function goList() {
   }
 
   @include mq(lg) {
-    position: static;
-    justify-content: space-between;
-    border-radius: 5px;
-    padding: 2px 1px;
+    padding-block: 10px 5px;
+    border-top: 1px dotted $subColor;
   }
 
   &.is-hidden {
@@ -145,36 +152,36 @@ function goList() {
       }
     }
 
-    @include mq(lg) {
-      flex-direction: row;
-      gap: 5px;
-      border: solid $subColor;
-      border-width: 0 1px;
+    // @include mq(lg) {
+    //   flex-direction: row;
+    //   gap: 5px;
+    //   border: solid $subColor;
+    //   border-width: 0 1px;
 
-      &:first-of-type {
-        border-radius: 5px 0 0 5px;
-        border-left-color: #fff;
-      }
+    //   &:first-of-type {
+    //     border-radius: 5px 0 0 5px;
+    //     border-left-color: #fff;
+    //   }
 
-      &:nth-of-type(2) {
-        border-color: $subColor;
-      }
+    //   &:nth-of-type(2) {
+    //     border-color: $subColor;
+    //   }
 
-      &:last-of-type {
-        border-radius: 0 5px 5px 0;
-        border-right-color: #fff;
-      }
+    //   &:last-of-type {
+    //     border-radius: 0 5px 5px 0;
+    //     border-right-color: #fff;
+    //   }
 
-      &.is-active,
-      &:hover {
-        background: $subColor;
-        color: #fff;
+    //   &.is-active,
+    //   &:hover {
+    //     background: $subColor;
+    //     color: #fff;
 
-        &::before {
-          display: none;
-        }
-      }
-    }
+    //     &::before {
+    //       display: none;
+    //     }
+    //   }
+    // }
 
   }
 }
